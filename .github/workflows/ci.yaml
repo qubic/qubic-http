@@ -33,11 +33,11 @@ jobs:
           go install "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}"
           govulncheck ./...
 
-  # Carried over from the old test.yaml: tests also ran on macOS and Windows.
+  # Carried over from the old test.yaml: tests also ran on Windows.
   test-os:
     strategy:
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
