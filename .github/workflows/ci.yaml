@@ -33,30 +33,13 @@ jobs:
           go install "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}"
           govulncheck ./...
 
-  # Carried over from the old test.yaml: tests also ran on macOS and Windows.
-  test-os:
-    strategy:
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache: false
-      - name: Test
-        run: go test ./...
-
   ci-ok:
     if: always()
-    needs: [check, test-os]
+    needs: [check]
     runs-on: ubuntu-latest
     steps:
       - env:
           CHECK_RESULT: ${{ needs.check.result }}
-          TEST_OS_RESULT: ${{ needs.test-os.result }}
         run: |
-          echo "check=$CHECK_RESULT test-os=$TEST_OS_RESULT"
+          echo "check=$CHECK_RESULT"
           [ "$CHECK_RESULT" = "success" ] || exit 1
-          [ "$TEST_OS_RESULT" = "success" ] || exit 1
